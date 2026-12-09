@@ -33,19 +33,16 @@
       >
         {{ question ? 'Tap to preview' : 'See the files' }}
       </v-chip>
-      <v-overlay
-        :model-value="loadingPreview"
-        contained
-        persistent
-        scrim="white"
-        class="align-center justify-center"
+      <div
+        v-if="loadingPreview"
+        class="sheet__loading position-absolute d-flex align-center justify-center"
       >
         <v-progress-circular
           indeterminate
           color="primary"
-          size="40"
+          size="44"
         />
-      </v-overlay>
+      </div>
     </button>
 
     <div class="preview-side d-flex flex-column ga-3">
@@ -266,6 +263,10 @@ button.sheet {
 }
 button.sheet--preview {
   cursor: zoom-in;
+}
+.sheet__loading {
+  inset: 0;
+  background-color: rgba(var(--v-theme-white), 0.7);
 }
 .sheet__hint {
   bottom: 12px;
