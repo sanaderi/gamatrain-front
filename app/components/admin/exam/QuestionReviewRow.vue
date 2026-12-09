@@ -168,13 +168,11 @@
                 target="_blank"
                 class="d-inline-block mt-3"
               >
-                <v-img
+                <img
                   :src="file(detail.questionImage)!"
                   alt="Question image"
-                  max-height="220"
-                  max-width="420"
-                  class="question-row__image rounded border-sm"
-                />
+                  class="question-row__img question-row__img--zoom rounded border-sm"
+                >
               </a>
             </v-col>
 
@@ -215,13 +213,12 @@
                         class="question-html"
                         v-html="option.text"
                       />
-                      <v-img
+                      <img
                         v-if="option.image"
                         :src="option.image"
                         :alt="`Option ${option.letter} image`"
-                        max-height="120"
-                        max-width="200"
-                      />
+                        class="question-row__img question-row__img--small"
+                      >
                     </div>
                   </v-sheet>
                 </v-col>
@@ -257,13 +254,12 @@
                 class="question-html text-body-2"
                 v-html="detail.answerFull"
               />
-              <v-img
+              <img
                 v-if="file(detail.answerFullImage)"
                 :src="file(detail.answerFullImage)!"
                 alt="Worked answer image"
-                max-height="220"
-                max-width="420"
-              />
+                class="question-row__img"
+              >
             </div>
           </v-sheet>
           <div
@@ -417,7 +413,20 @@ watch(() => [props.open, props.detail], async () => {
   height: auto;
 }
 
-.question-row__image {
+.question-row__img {
+  display: block;
+  max-width: min(420px, 100%);
+  max-height: 220px;
+  object-fit: contain;
+  background: rgb(var(--v-theme-white));
+}
+
+.question-row__img--small {
+  max-width: min(200px, 100%);
+  max-height: 120px;
+}
+
+.question-row__img--zoom {
   cursor: zoom-in;
 }
 </style>

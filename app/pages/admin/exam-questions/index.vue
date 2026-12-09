@@ -96,30 +96,18 @@
         Search
       </v-btn>
       <v-spacer />
-      <!-- Compact rows, or every question on the page opened for reading through. -->
-      <v-btn-toggle
-        v-model="view"
-        mandatory
-        density="compact"
-        rounded="lg"
+      <!-- Opens every question on the page, for reading straight through; closes them again. -->
+      <v-btn
+        rounded="pill"
         variant="outlined"
-        divided
-        color="primary"
-        @update:model-value="changeView"
+        color="grey700"
+        height="40"
+        class="text-none"
+        :prepend-icon="allOpen ? 'md:unfold_less' : 'md:unfold_more'"
+        @click="toggleAll"
       >
-        <v-btn
-          v-tooltip="'Compact list'"
-          value="list"
-          icon="md:view_list"
-          aria-label="Compact list"
-        />
-        <v-btn
-          v-tooltip="'Open every question'"
-          value="open"
-          icon="md:view_agenda"
-          aria-label="Open every question"
-        />
-      </v-btn-toggle>
+        {{ allOpen ? 'Close all' : 'Open all' }}
+      </v-btn>
     </div>
 
     <div
@@ -226,7 +214,7 @@ const from = computed(() => (page.value - 1) * pageSize.value + 1)
 const to = computed(() => Math.min(page.value * pageSize.value, total.value))
 
 // The opened rows and the full questions loaded for them (dropped when the page changes).
-const view = ref<'list' | 'open'>('list')
+const allOpen = ref(false)
 const opened = ref(new Set<number>())
 const details = ref<Record<number, AdminExamQuestionDetailDTO>>({})
 
@@ -255,9 +243,14 @@ const toggle = (id: number) => {
 }
 
 const changeView = () => {
-  const ids = view.value === 'open' ? items.value.map(t => t.id) : []
+  const ids = allOpen.value ? items.value.map(t => t.id) : []
   opened.value = new Set(ids)
   loadDetails(ids)
+}
+
+const toggleAll = () => {
+  allOpen.value = !allOpen.value
+  changeView()
 }
 
 const fetch = async () => {
