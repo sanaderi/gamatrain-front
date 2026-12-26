@@ -149,19 +149,18 @@ const tableItems = computed(() => {
       trend: '-',
     },
 
+    // Refunds went back to the customer, so they are not part of the total.
     {
       metric: 'Grand Total',
       totalAmount:
         paidAmount
         + pendingAmount
-        + failedAmount
-        + refundedAmount,
+        + failedAmount,
 
       totalCount:
         paidCount
         + pendingCount
-        + failedCount
-        + refundedCount,
+        + failedCount,
 
       trend: '-',
     },

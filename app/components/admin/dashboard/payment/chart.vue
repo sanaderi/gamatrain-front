@@ -94,7 +94,7 @@ const props = defineProps<{
 const emit = defineEmits(['selectBar'])
 
 const theme = useTheme()
-const { paymentSummary, loadingPaymentSummary } = usePayment()
+const { paymentSummary, refundsBesidePaid, loadingPaymentSummary } = usePayment()
 const { formatCalendarDate } = useDateTime()
 
 // One entry per bar: the summary's day, or null for a day without payments (still to come).
@@ -150,6 +150,8 @@ const kindDatasets = computed(() => [
   buildDataset('Renewal', theme.current.value.colors.secondary, valuesOf('renewalAmount')),
   buildDataset('Plan Switch', theme.current.value.colors.primary, valuesOf('planSwitchAmount')),
   buildDataset('Points Top-Up', theme.current.value.colors.blueGray300, valuesOf('pointsTopUpAmount')),
+  // With any other filter the kinds already contain the refunded payments, so they would be drawn twice.
+  ...(refundsBesidePaid.value ? [buildDataset('Refunded Amount', theme.current.value.colors.error, valuesOf('refundedAmount'))] : []),
 ])
 
 const chartData = computed(() => ({

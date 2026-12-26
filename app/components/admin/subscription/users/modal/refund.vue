@@ -117,7 +117,7 @@ const KIND_LABELS: Record<PaymentKind, string> = {
 
 const payments = ref<AdminSubscriptionPaymentDTO[]>([])
 const paymentId = ref<number | null>(null)
-const cancelSubscription = ref(false)
+const cancelSubscription = ref(true)
 const code = ref('')
 
 const selectedPayment = computed(() => payments.value.find(payment => payment.id === paymentId.value && payment.refundable))
@@ -134,8 +134,8 @@ const subscriptionHint = computed(() => {
   if (cancelSubscription.value) return 'Access ends immediately, and the customer is not charged again.'
   const date = props.subscription.expirationDate ? formatLocal(props.subscription.expirationDate, 'D MMM YYYY') : 'the end of the period'
   return props.subscription.autoRenews
-    ? `If you leave this off, the customer keeps access and is charged again on ${date}.`
-    : `If you leave this off, the customer keeps access until ${date}.`
+    ? `The customer keeps access and is charged again on ${date}.`
+    : `The customer keeps access until ${date}.`
 })
 
 const submitLabel = computed(() => {
